@@ -1,4 +1,0 @@
-/Users/akashdas/Desktop/project/MyBudget/android/app/.cxx/Debug/4o6k6v19/armeabi-v7a/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/foo.dir
-/Users/akashdas/Desktop/project/MyBudget/android/app/.cxx/Debug/4o6k6v19/armeabi-v7a/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/boo.dir
-/Users/akashdas/Desktop/project/MyBudget/android/app/.cxx/Debug/4o6k6v19/armeabi-v7a/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/edit_cache.dir
-/Users/akashdas/Desktop/project/MyBudget/android/app/.cxx/Debug/4o6k6v19/armeabi-v7a/CMakeFiles/_CMakeLTOTest-CXX/bin/CMakeFiles/rebuild_cache.dir
