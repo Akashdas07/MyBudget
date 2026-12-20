@@ -72,18 +72,31 @@ def enableProguardInReleaseBuilds = false
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
+// Keep debug installs universal for the React Native CLI. Release APKs carry
+// only the native libraries for their target CPU architecture.
+def isReleaseApkBuild = gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') }
+def apkAbis = (project.findProperty('apkAbis') ?: 'armeabi-v7a,arm64-v8a,x86,x86_64').toString().split(',')
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
     namespace "com.mybudget"
+    splits {
+        abi {
+            enable isReleaseApkBuild
+            reset()
+            include(*apkAbis)
+            universalApk false
+        }
+    }
     defaultConfig {
         applicationId "com.mybudget"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.0.1"
     }
     signingConfigs {
         debug {
@@ -108,6 +121,7 @@ android {
 }
 
 dependencies {
+    implementation("androidx.activity:activity:1.9.3")
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
 

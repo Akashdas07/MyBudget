@@ -1,98 +1,60 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# My Budget
 
-# Getting Started
+An offline daily budget and expense tracker for Android and iOS. Data stays on the device in SQLite. Amounts are stored as integer paise and dates as local calendar dates.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## What is included
 
-## Step 1: Start Metro
+- Home dashboard with daily, weekly, and monthly spending, remaining budgets, and recent expenses. Its chart supports preset or custom date ranges, category filtering, spending by date or category, and bar or line views.
+- Add, edit, delete, search, sort, and filter expenses. Categories can be created from the expense form.
+- Weekly, monthly, category, and custom range reports. The date range includes both endpoints.
+- Daily, weekly, monthly, and category budgets with utilization and overspending indicators.
+- Category management with archive or expense reassignment before deletion.
+- Calculator with history, clipboard copy, and amount transfer to the expense form.
+- Profile name, avatar, currency code, date format, and theme settings.
+- PDF expense reports for all expenses or a selected date range, CSV sharing, full JSON backup sharing, JSON paste restore, and reset confirmation.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Requirements
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- Node.js 20 or newer
+- Android Studio and Android SDK for Android
+- Xcode, CocoaPods, and an iOS simulator for iOS
+
+## Install and run
 
 ```sh
-# Using npm
+npm ci
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
+In another terminal:
 
 ```sh
-# Using npm
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+For iOS:
 
 ```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+cd ios
+LC_ALL=en_US.UTF-8 LC_CTYPE=en_US.UTF-8 LANG=en_US.UTF-8 pod install
+cd ..
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+This is the existing React Native CLI project. CocoaPods autolinks the native SQLite module on iOS. Android uses a small local Gradle wrapper in `android/sqlite-storage` to link the same module with the project's current Android Gradle plugin.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+For a smaller APK for a typical 64-bit Android phone, run `npm run android:apk:arm64`. Its output is under `android/app/build/outputs/apk/release/`. To build separate APKs for all supported CPU architectures, run `cd android && ./gradlew :app:assembleRelease`; install the APK matching the device's ABI. For Google Play, use `cd android && ./gradlew :app:bundleRelease` so Play can deliver a device-specific download. The current release build uses the template debug signing key for local testing; configure a private release key before distributing it.
 
-## Step 3: Modify your app
+## Checks
 
-Now that you have successfully run the app, let's make changes!
+```sh
+npx tsc --noEmit
+npm run lint
+npm test -- --watch=false --runInBand --no-watchman
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Data and backups
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+SQLite is initialized on first launch with 17 default categories. No sample transactions are inserted. A versioned migration table controls schema setup. Export uses the operating system's share sheet. To restore, paste the JSON backup into Backup and Restore; the app validates it and asks before replacing current data. Keep a copy of your backup before resetting or restoring.
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
-# MyBudget
+The JSON backup covers all expenses, categories, budgets, profile settings, and calculator history. PDF reports include totals, category spending, and expense details. CSV exports contain expense records; date range exports include both selected dates.

@@ -37,10 +37,13 @@ web-build/
 android/.gradle
 android/app/build
 android/build
+android/sqlite-storage/build
 android/local.properties
 android/*.keystore
 !android/debug.keystore
 android/.cxx/
+android/.kotlin/
+android/app/.cxx/
 android/*.iml
 
 # =========================
